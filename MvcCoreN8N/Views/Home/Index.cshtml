@@ -1,0 +1,113 @@
+﻿@model List<string>
+
+@{
+    ViewData["Title"] = "Web Scraping";
+    var urls = ViewData["URLS"] as List<string> ?? new List<string>();
+}
+
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h1 class="display-4 fw-bold text-primary mb-3">
+                Web Scraping Visual
+            </h1>
+            <p class="lead text-muted">
+                Selecciona una web, lanza el scraping y explora las imágenes que hemos encontrado.
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Configuración</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Seleccione una web
+                            </label>
+                            <select name="web" class="form-select" required>
+                                <option value="">-- Elige una opción --</option>
+                                @foreach (var url in urls)
+                                {
+                                    <option value="@url">@url</option>
+                                }
+                            </select>
+                            <div class="form-text">
+                                Estas URLs vienen del servidor (ViewData["URLS"]).
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning btn-lg fw-semibold">
+                                A por imágenes
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4" />
+
+                    <div class="small text-muted">
+                        Consejo: añade más URLs en el controlador para ampliar tu "catálogo"
+                        de scraping.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Resultados del scraping</h5>
+                    <span class="badge bg-secondary">
+                        @((Model?.Count ?? 0)) imágenes
+                    </span>
+                </div>
+
+                <div class="card-body">
+                    @if (Model == null || !Model.Any())
+                    {
+                        <div class="text-center text-muted py-5">
+                            <div class="spinner-border text-primary mb-3" role="status">
+                                <span class="visually-hidden">Cargando...</span>
+                            </div>
+                            <p class="mb-0">
+                                Lanza el scraping seleccionando una web para ver las imágenes aquí.
+                            </p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+                            @foreach (var imagen in Model)
+                            {
+                                <div class="col">
+                                    <div class="card h-100 border-0 shadow-sm">
+                                        <div class="ratio ratio-4x3">
+                                            <img src="@imagen"
+                                                 class="card-img-top img-fluid"
+                                                 alt="Imagen scrappeada"
+                                                 onerror="this.src='https://via.placeholder.com/400x300?text=Imagen+no+disponible';" />
+                                        </div>
+                                        <div class="card-body p-2">
+                                            <small class="text-truncate d-block" title="@imagen">
+                                                @imagen
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div class="card-footer bg-light small text-muted">
+                    Las imágenes mostradas son el resultado de tu servicio de scraping N8N.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
